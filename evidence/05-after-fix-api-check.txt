@@ -1,0 +1,39 @@
+﻿=== 1. DELETE /api/bookings/1 (after fix: must be 404) ===
+HTTP/1.1 404 Not Found
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 16:58:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Không tìm thấy"}
+
+=== 2. PATCH /api/bookings/1/cancel (soft-cancel by status) ===
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 16:58:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+
+=== 3. GET /api/bookings?owner=Nam (row 1 preserved with status=cancelled) ===
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 16:58:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+[{"id":1,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Họp nhóm tuần","date":"2027-03-15","startTime":"09:00","endTime":"10:00","status":"cancelled","seriesId":null},{"id":2,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Demo cho khách","date":"2027-03-16","startTime":"14:00","endTime":"15:30","status":"booked","seriesId":null}]
+
+=== 4. GET /api/bookings (Ha's id=3 preserved) ===
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 16:58:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+[{"id":1,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Họp nhóm tuần","date":"2027-03-15","startTime":"09:00","endTime":"10:00","status":"cancelled","seriesId":null},{"id":3,"roomId":2,"roomName":"Phòng Trúc","owner":"Hà","title":"Phỏng vấn","date":"2027-03-15","startTime":"13:30","endTime":"14:30","status":"booked","seriesId":null},{"id":2,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Demo cho khách","date":"2027-03-16","startTime":"14:00","endTime":"15:30","status":"booked","seriesId":null}]

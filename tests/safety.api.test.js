@@ -56,4 +56,16 @@ describe('Booking API safety', () => {
     });
     assert.equal(moved.status, 409);
   });
+
+  it('does not expose DELETE /api/bookings/:id and preserves booking rows', async () => {
+    const before = (await server.api('/api/bookings')).body;
+    assert.ok(before.length > 0);
+    const targetId = before[0].id;
+
+    const del = await server.api(`/api/bookings/${targetId}`, {method: 'DELETE'});
+    assert.equal(del.status, 404);
+
+    const after = (await server.api('/api/bookings')).body;
+    assert.ok(after.some((booking) => booking.id === targetId));
+  });
 });
